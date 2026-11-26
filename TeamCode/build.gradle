@@ -1,4 +1,8 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android' version '2.4.10'
+    id 'com.google.devtools.ksp' version '2.3.10'
+}
 
 //
 // build.gradle in TeamCode
@@ -18,12 +22,21 @@ apply from: '../build.dependencies.gradle'
 
 android {
     namespace = 'org.firstinspires.ftc.teamcode'
+    compileSdk 36
 
     packagingOptions {
         jniLibs.useLegacyPackaging true
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
+    }
+}
+
 dependencies {
     implementation project(':FtcRobotController')
+    //noinspection GradleDynamicVersion
+    ksp "io.github.gentoo-37006:myrelib-processor:4.+"
 }
