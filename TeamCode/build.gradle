@@ -4,6 +4,8 @@ plugins {
     id 'com.google.devtools.ksp' version '2.3.10'
 }
 
+apply plugin: 'dev.frozenmilk.sinister.sloth.load'
+
 //
 // build.gradle in TeamCode
 //

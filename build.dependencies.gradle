@@ -20,4 +20,9 @@ dependencies {
 
     //noinspection GradleDynamicVersion
     implementation "io.github.gentoo-37006:myrelib:4.+"
+
+    if (project.path == ':TeamCode') {
+        implementation "dev.frozenmilk.sinister:Sloth:${slothVersion}"
+        implementation "com.acmerobotics.slothboard:dashboard:${slothVersion}+0.6.0"
+    }
 }
