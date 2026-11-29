@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.util
 
-object HwMap {
+object Hardware {
     // ---- CONTROL HUB ----
     // motors
     const val FRONT_LEFT = "fl" // 0

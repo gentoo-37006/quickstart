@@ -12,6 +12,8 @@ buildscript {
     }
     dependencies {
         classpath "dev.frozenmilk:Load:${slothVersion}"
+        //noinspection GradleDynamicVersion
+        classpath 'io.github.gentoo-37006:myrelib-yb:4.+'
     }
 }
 
@@ -20,6 +22,8 @@ plugins {
     id 'com.android.application' version '8.13.2' apply false
     id 'com.android.library' version '8.13.2' apply false
 }
+
+apply plugin: 'io.github.gentoo-37006.myrelib.yb'
 
 // This is now required because aapt2 has to be downloaded from the
 // google() repository beginning with version 3.2 of the Android Gradle Plugin

@@ -10,18 +10,18 @@ import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.util.HwMap;
+import org.firstinspires.ftc.teamcode.util.Hardware;
 
 public class Constants {
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
-        c.frontLeftName.set(HwMap.FRONT_LEFT);
-        c.frontRightName.set(HwMap.FRONT_RIGHT);
-        c.backLeftName.set(HwMap.BACK_LEFT);
-        c.backRightName.set(HwMap.BACK_RIGHT);
+        c.frontLeftName.set(Hardware.FRONT_LEFT);
+        c.frontRightName.set(Hardware.FRONT_RIGHT);
+        c.backLeftName.set(Hardware.BACK_LEFT);
+        c.backRightName.set(Hardware.BACK_RIGHT);
     });
 
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
-        c.name.set(HwMap.PINPOINT);
+        c.name.set(Hardware.PINPOINT);
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
     });
 
