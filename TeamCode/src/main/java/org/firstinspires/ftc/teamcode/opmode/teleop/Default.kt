@@ -1,18 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmode.teleop
 
-import gentoo.myrelib.input.GamepadTriggers
-import gentoo.myrelib.opmode.Teleop
 import gentoo.myrelib.util.Alliance
-import org.firstinspires.ftc.teamcode.action.Actions
+import org.firstinspires.ftc.teamcode.util.Poses
 
-class Default(alliance: Alliance) : Teleop(alliance) {
-    override fun playStart() {
-        Actions.EXAMPLE.submit()
-    }
-
-    override fun driverBindings(gamepad: GamepadTriggers) {
-    }
-
-    override fun operatorBindings(gamepad: GamepadTriggers) {
-    }
+open class Default(alliance: Alliance) : MainTeleop(alliance) {
+    override val startPose = Alliance.RED to Poses.START_RED_DEFAULT
 }

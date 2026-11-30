@@ -15,8 +15,12 @@ object Config : ComponentConfig() {
     @JvmField
     var disable_motion: Boolean = false
 
+    @JvmField
+    var disable_telemetry: Boolean = false
+
     override fun componentBindings() = bind(
         Robot::actions to disable_actions,
         Robot::motion to disable_motion,
+        Robot::logger to disable_telemetry
     )
 }
