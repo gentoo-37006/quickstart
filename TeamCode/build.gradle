@@ -39,6 +39,4 @@ kotlin {
 
 dependencies {
     implementation project(':FtcRobotController')
-    //noinspection GradleDynamicVersion
-    ksp "io.github.gentoo-37006:myrelib-processor:4.+"
 }

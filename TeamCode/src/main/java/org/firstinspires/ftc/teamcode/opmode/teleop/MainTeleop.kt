@@ -3,11 +3,10 @@ package org.firstinspires.ftc.teamcode.opmode.teleop
 import gentoo.myrelib.input.GamepadTriggers
 import gentoo.myrelib.opmode.Teleop
 import gentoo.myrelib.util.Alliance
-import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.action.Actions
 import org.firstinspires.ftc.teamcode.action.DriverControl
 
-abstract class MainTeleop(alliance: Alliance) : Teleop(Robot.run { alliance }) {
+abstract class MainTeleop(alliance: Alliance) : Teleop(alliance) {
     private var fieldCentric = true
 
     override fun playStart() {

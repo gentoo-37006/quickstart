@@ -7,12 +7,14 @@ repositories {
 dependencies {
     implementation 'org.firstinspires.ftc:Inspection:12.0.0'
     implementation 'org.firstinspires.ftc:Blocks:12.0.0'
+    //noinspection Aligned16KB
     implementation 'org.firstinspires.ftc:RobotCore:12.0.0'
     implementation 'org.firstinspires.ftc:RobotServer:12.0.0'
     implementation 'org.firstinspires.ftc:OnBotJava:12.0.0'
     implementation 'org.firstinspires.ftc:Hardware:12.0.0'
     implementation 'org.firstinspires.ftc:FtcCommon:12.0.0'
     implementation 'org.firstinspires.ftc:Vision:12.0.0'
+    //noinspection GradleDependency
     implementation 'androidx.appcompat:appcompat:1.2.0'
 
     implementation 'com.pedropathing:revhub:3.0.2'
@@ -22,6 +24,8 @@ dependencies {
     implementation "io.github.gentoo-37006:myrelib:4.+"
 
     if (project.path == ':TeamCode') {
+        //noinspection GradleDynamicVersion
+        ksp "io.github.gentoo-37006:myrelib-processor:4.+"
         implementation "dev.frozenmilk.sinister:Sloth:${slothVersion}"
         implementation "com.acmerobotics.slothboard:dashboard:${slothVersion}+0.6.0"
     }
