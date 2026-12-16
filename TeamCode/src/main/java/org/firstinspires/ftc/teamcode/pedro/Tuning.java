@@ -19,12 +19,15 @@ public class Tuning {
 
     @Tuner
     public static Procedure pinpointTuner() {
-        return new PinpointTuner();
+        return new PinpointTuner(h -> new Mecanum(h, Constants.drivetrainConfig));
     }
 
     @Tuner
     public static Procedure foresightTuner() {
-        return new ForesightTuner((h) -> new PinpointLocalizer(h, Constants.localizerConfig), (h) -> new Mecanum(h, Constants.drivetrainConfig));
+        return new ForesightTuner(
+                h -> new PinpointLocalizer(h, Constants.localizerConfig),
+                h -> new Mecanum(h, Constants.drivetrainConfig),
+                Constants.foresightConfig);
     }
 
     @Tuner

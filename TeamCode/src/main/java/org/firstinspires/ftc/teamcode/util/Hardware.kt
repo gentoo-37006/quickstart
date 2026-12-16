@@ -9,7 +9,7 @@ object Hardware {
     const val BACK_RIGHT = "br" // 3
 
     // sensors
-    const val PINPOINT = "imu" // i2c 0
+    const val PINPOINT = "pp" // i2c 3
 
     // ---- EXPANSION HUB ----
     // motors

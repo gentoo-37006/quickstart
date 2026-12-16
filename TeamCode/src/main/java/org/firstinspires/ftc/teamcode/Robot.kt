@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode
 import gentoo.myrelib.recording.MatchRecorder
 import gentoo.myrelib.robot.BaseRobot
 import org.firstinspires.ftc.teamcode.component.TelemetryManager
+import org.firstinspires.ftc.teamcode.component.VoltageSensor
 import org.firstinspires.ftc.teamcode.pedro.Constants
 import org.firstinspires.ftc.teamcode.util.Config
 
@@ -10,6 +11,7 @@ import org.firstinspires.ftc.teamcode.util.Config
 object Robot : BaseRobot() {
     // add components here
 
+    val voltageSensor by component(::VoltageSensor)
     val logger by component(::TelemetryManager)
 
     /** The configuration for this season's robot. */
