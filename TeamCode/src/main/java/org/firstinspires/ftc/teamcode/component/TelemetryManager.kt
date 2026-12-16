@@ -5,9 +5,13 @@ import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.util.Logger
 
 class TelemetryManager : Component() {
-    override fun onAttach() = Logger.init(Robot.session.opMode.telemetry)
+    init {
+        if(!disabled) Logger.init(Robot.session.opMode.telemetry)
+    }
 
-    override fun tick() = Logger.tick()
+    override fun tick() {
+        if(!disabled) Logger.tick()
+    }
 
-    override fun onDetach() = Logger.detach()
+    override fun release() = Logger.detach()
 }
