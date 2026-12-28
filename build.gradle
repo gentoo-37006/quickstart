@@ -13,7 +13,7 @@ buildscript {
     dependencies {
         classpath "dev.frozenmilk:Load:${slothVersion}"
         //noinspection GradleDynamicVersion
-        classpath 'io.github.gentoo-37006:myrelib-yb:4.+'
+        classpath "io.github.gentoo-37006:myrelib-yb:${myrelibVersion}"
     }
 }
 
