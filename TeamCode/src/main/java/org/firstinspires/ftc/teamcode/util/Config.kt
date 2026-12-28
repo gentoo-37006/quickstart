@@ -7,20 +7,20 @@ import org.firstinspires.ftc.teamcode.Robot
 @Config
 object Config : ComponentConfig() {
     @JvmField
+    var enable_actions: Boolean = true
+
+    @JvmField
+    var enable_motion: Boolean = true
+
+    @JvmField
+    var enable_telemetry: Boolean = true
+
+    @JvmField
     var enable_dashboard_telemetry: Boolean = true
 
-    @JvmField
-    var disable_actions: Boolean = false
-
-    @JvmField
-    var disable_motion: Boolean = false
-
-    @JvmField
-    var disable_telemetry: Boolean = false
-
     override fun componentBindings() = bind(
-        Robot::actions to disable_actions,
-        Robot::motion to disable_motion,
-        Robot::logger to disable_telemetry
+        Robot::actions to enable_actions,
+        Robot::motion to enable_motion,
+        Robot::telemetry to enable_telemetry
     )
 }

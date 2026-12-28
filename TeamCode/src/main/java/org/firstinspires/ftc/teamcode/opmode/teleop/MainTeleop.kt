@@ -1,16 +1,15 @@
 package org.firstinspires.ftc.teamcode.opmode.teleop
 
 import gentoo.myrelib.input.GamepadTriggers
+import gentoo.myrelib.input.Trigger
 import gentoo.myrelib.opmode.Teleop
 import gentoo.myrelib.util.Alliance
-import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.action.Actions
 import org.firstinspires.ftc.teamcode.action.DriverControl
-import org.firstinspires.ftc.teamcode.util.Logger
-import org.firstinspires.ftc.teamcode.util.round
+import org.firstinspires.ftc.teamcode.util.Telemetry
 
 abstract class MainTeleop(alliance: Alliance) : Teleop(alliance) {
-    private var fieldCentric = true
+    private var fieldCentric = false
 
     override fun playStart() {
         Actions.DRIVER_CONTROL(
@@ -18,22 +17,28 @@ abstract class MainTeleop(alliance: Alliance) : Teleop(alliance) {
         ).submit()
     }
 
-    override fun driverBindings(gamepad: GamepadTriggers) {
+    override fun GamepadTriggers.driverBindings() {
+        fun normal(trigger: Trigger) = y.negate().then(trigger)
+        fun override(trigger: Trigger) = y.then(trigger)
+
+        // add teleop controls here
     }
 
-    override fun operatorBindings(gamepad: GamepadTriggers) {
-        gamepad.y.then(gamepad.a).onTrue { setFieldCentric(gamepad, true) }
-        gamepad.y.then(gamepad.b).onTrue { setFieldCentric(gamepad, false) }
+    override fun GamepadTriggers.operatorBindings() {
+        y.then(a)
+            .onTrue { setFieldCentric(true) }
+        y.then(b)
+            .onTrue { setFieldCentric(false) }
     }
 
-    private fun setFieldCentric(gamepad: GamepadTriggers, enabled: Boolean) {
+    private fun GamepadTriggers.setFieldCentric(enabled: Boolean) {
         fieldCentric = enabled
-        gamepad.rumble(1.0, 1.0, 500)
+        rumble(1.0, 1.0, 500)
     }
 
     override fun playTick() {
-        Logger.addPosition()
-        Logger.addActions()
-        Logger.addLoopTime()
+        Telemetry.addPosition()
+        Telemetry.addActions()
+        Telemetry.addLoopTime()
     }
 }

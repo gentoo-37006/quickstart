@@ -5,7 +5,6 @@ import com.pedropathing.localization.Localizer;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.localizers.PinpointConfig;
-import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.tuning.autotune.Inputs;
 import com.pedropathing.tuning.autotune.Procedure;
 import com.pedropathing.tuning.autotune.TuningOpMode;
@@ -13,6 +12,7 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.pedro.PinpointLocalizer;
 
 import java.util.List;
 import java.util.OptionalDouble;
@@ -106,7 +106,6 @@ public class PinpointTuner extends Procedure {
                 if (customPodScalar.isPresent()) {
                     c.encoderResolutionUnit.set(DistanceUnit.INCH);
                     c.ticksPerUnit.set(OptionalDouble.of(customPodScalar.getAsDouble()));
-                    c.resetMode.set(PinpointLocalizer.ResetMode.RESET_AND_RECALIBRATE_IMU);
                 } else {
                     c.podType.set(podType == PodType.SWING_ARM ? GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD : GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
                 }
@@ -117,7 +116,7 @@ public class PinpointTuner extends Procedure {
             });
             PinpointLocalizer localizer = new PinpointLocalizer(hardwareMap, config);
             if (customPodScalar.isPresent()) {
-                localizer.reset();
+                localizer.setPose(Pose.zero());
             }
             return localizer;
         };
